@@ -5,29 +5,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Basic Bootstrap Website</title>
+    <title>Home - MyBrand</title>
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://jsdelivr.net" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUarbnLYV7BL5F9aXgmwJ0sYkK5r93Z8oRsLJkTkk2ffuNvqvo" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEzyD6lkDNlzVN/z8JlF45z5rvEy46zNsrsr8sCWqpr0L56rufR02iiL0zY6XK9eUUkNQ8A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
   </head>
   <body>
 
     <!-- 1. NAVIGATION BAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">MyBrand</a>
+        <a class="navbar-brand fw-bold" href="/">MyBrand</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
           </ul>
         </div>
       </div>
@@ -37,38 +37,63 @@
     <div class="container my-5">
       
       <!-- Hero Section -->
-      <div class="p-5 mb-4 bg-light rounded-3">
+      <div class="p-5 mb-4 bg-gradient rounded-3" style="background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%); color: white;">
         <div class="container-fluid py-5">
-          <h1 class="display-5 fw-bold">Welcome to My Website</h1>
-          <p class="col-md-8 fs-4">This layout uses the responsive Bootstrap 12-column grid system.</p>
-          <button class="btn btn-primary btn-lg" type="button">Get Started</button>
+          <h1 class="display-5 fw-bold">Welcome to MyBrand</h1>
+          <p class="col-md-8 fs-5">Professional solutions designed to help your business succeed. Built with modern technology and best practices.</p>
+          <a href="/about" class="btn btn-light btn-lg fw-bold">Learn More</a>
         </div>
       </div>
 
       <!-- Grid Columns Section -->
-      <div class="row text-center">
+      <div class="row text-center g-4 mb-5">
         <div class="col-md-4">
-          <h3>Feature One</h3>
-          <p>This column takes 4 out of 12 available slots on medium screens.</p>
+          <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+            <div class="mb-3">
+              <i class="fas fa-rocket fa-3x text-primary"></i>
+            </div>
+            <h3 class="text-primary fw-bold">Scalable</h3>
+            <p class="text-muted">Build and grow your business with our flexible solutions designed to scale with you.</p>
+          </div>
         </div>
         <div class="col-md-4">
-          <h3>Feature Two</h3>
-          <p>This column automatically stacks on small mobile viewports.</p>
+          <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+            <div class="mb-3">
+              <i class="fas fa-shield-alt fa-3x text-primary"></i>
+            </div>
+            <h3 class="text-primary fw-bold">Secure</h3>
+            <p class="text-muted">Enterprise-grade security with the latest encryption and protection standards.</p>
+          </div>
         </div>
         <div class="col-md-4">
-          <h3>Feature Three</h3>
-          <p>Bootstrap handles structural padding and layout changes smoothly.</p>
+          <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+            <div class="mb-3">
+              <i class="fas fa-headset fa-3x text-primary"></i>
+            </div>
+            <h3 class="text-primary fw-bold">Supported</h3>
+            <p class="text-muted">24/7 dedicated support to help you succeed every step of the way.</p>
+          </div>
         </div>
+      </div>
+
+      <!-- Call to Action -->
+      <div class="bg-primary text-white rounded-3 p-5 text-center">
+        <h2 class="fw-bold mb-3">Ready to Get Started?</h2>
+        <p class="fs-5 mb-4">Join hundreds of satisfied customers who trust us with their digital transformation.</p>
+        <a href="/contact" class="btn btn-light btn-lg fw-bold">Contact Us Today</a>
       </div>
 
     </div>
 
     <!-- 3. FOOTER -->
-    <footer class="bg-dark text-white text-center py-3 mt-auto">
-      <p class="mb-0">&copy; 2026 Your Company. All rights reserved.</p>
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+      <div class="container">
+        <p class="mb-2">&copy; 2026 MyBrand. All rights reserved.</p>
+        <p class="text-muted small">Designed with <span class="text-danger">❤</span> using Bootstrap 5</p>
+      </div>
     </footer>
 
     <!-- Bootstrap JS Bundle (Includes Popper for dropdowns) -->
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWbSxccPQtF3EpF3fnJHog6LaEVF6V4I1jh6V00NVTmqq6E6P" crossorigin="anonymous"></script>
   </body>
 </html>
